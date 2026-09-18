@@ -34,6 +34,7 @@
   margin: 0;
   padding: 0;
   user-select: none;
+  text-decoration: none;
 }
 body {
   background-image:
@@ -63,7 +64,6 @@ header {
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
   border-radius: 10px;
-  border: solid 2px white;
 }
 nav {
   display: inline-block;
@@ -114,15 +114,10 @@ iframe {
   width: 300px;
   height: 500px;
   position: absolute;
-  top: 115vh;
+  top: 200%;
   left: 50%;
   transform: translate(-50%, -50%);
   transition: 500ms;
-}
-#discord:hover {
-  position: absolute;
-  top: 71%;
-  left: 50%;
 }
 footer {
   position: fixed;
