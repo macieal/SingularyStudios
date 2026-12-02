@@ -1,3 +1,8 @@
+@font-face {
+  font-family: Poppins;
+  src: url("fonts/Poppins-Regular.ttf");
+}
+
 @media (max-width: 768px) {
   header {
     height: auto;
@@ -12,6 +17,21 @@
   }
   100% {
     opacity: 100%;
+  }
+}
+
+@keyframes hidebar {
+  0% {
+    position: absolute;
+    left: 50%;
+    top: 10%;
+    transform: translate(-50%, -50%);
+  }
+  100% {
+    position: absolute;
+    left: 50%;
+    top: -10%;
+    transform: translate(-50%, -50%);
   }
 }
 
@@ -36,20 +56,23 @@
   user-select: none;
   text-decoration: none;
 }
+
 body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #333;
+  background-size: 40px 40px;
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
-    url("./images/universe.jpg");
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
+    linear-gradient(to right, #4b4a4a 1px, transparent 1px),
+    linear-gradient(to bottom, #4b4b4b 1px, transparent 1px);
   margin: 0;
   color: white;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  overflow: hidden;
+  font-family: Poppins;
 }
 header {
-  animation: normal 2s enterbar;
+  animation: normal 2s enterbar; /* hidebar ou enterbar */
   width: 90%;
   overflow: hidden;
   height: 90px;
@@ -64,6 +87,7 @@ header {
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
   border-radius: 10px;
+  z-index: 1;
 }
 nav {
   display: inline-block;
@@ -114,31 +138,29 @@ iframe {
   width: 300px;
   height: 500px;
   position: absolute;
-  top: 200%;
+  top: 165%;
   left: 50%;
   transform: translate(-50%, -50%);
-  transition: 500ms;
 }
 footer {
-  position: fixed;
-  left: 50%;
-  top: 99.3%;
-  transform: translate(-50%, -50%);
+  position: absolute;
+  left: 0%;
+  top: 200%;
   background-color: #222222;
   width: 100%;
   display: grid;
   place-items: center;
-  font-size: 10px;
+  font-size: 1vw;
 }
 #about {
   position: absolute;
   left: 50%;
   transform: translate(-50%, -50%);
-  top: 57%;
+  top: 95%;
   display: none;
   overflow-y: auto;
   width: 90%;
-  height: 75vh;
+  height: 160vh;
 }
 
 #container {
@@ -166,7 +188,7 @@ footer {
   display: block;
 }
 
-#window-application {
+#window-application-b {
   background-color: rgb(21, 21, 21);
   width: 90%;
   height: 90vh;
@@ -177,6 +199,20 @@ footer {
   transform: translate(-50%, -50%);
   animation: window-enter normal 1s;
 }
+
+#window-application-w {
+  background-color: rgb(214 214 214);
+  width: 90%;
+  height: 90vh;
+  border-radius: 2vw;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  animation: window-enter normal 1s;
+  color: black !important;
+}
+
 @keyframes window-enter {
   0% {
     opacity: 0%;
@@ -235,7 +271,7 @@ footer {
   margin-top: 2vw;
 }
 
-#application {
+#application-b {
   position: relative;
   left: 50%;
   transform: translateX(-50%);
@@ -247,9 +283,25 @@ footer {
   transition: 0.25s normal;
 }
 
-#application:hover {
-  color: black;
+#application-b:hover {
   background-color: rgb(76, 76, 76);
+}
+
+#application-w {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50vw;
+  background-color: rgb(158 158 158);
+  margin-bottom: 2vw;
+  margin-top: 2vw;
+  border-radius: 2vw;
+  transition: 0.25s normal;
+  color: #000000;
+}
+
+#application-w:hover {
+  background-color: rgb(209 209 209);
 }
 
 .app {
@@ -283,27 +335,28 @@ footer {
 #appoutros,
 #selectbutton {
   background-color: black;
-  border-radius: 2vw;
+  border-radius: 1vw;
   border: none;
-  padding: 0.5vw;
-  opacity: 75%;
+  padding: 20px;
   color: white;
   transition: 0.5s;
+  margin: 1vw;
 }
 
-#selectbutton:hover {
-  opacity: 100%;
-}
+#appoficial:hover,
+#appoutros:hover,
+#selectbutton:hover{ background-color: white; color: black; }
+
+#appoutros { display: none; }
 
 .menubuttons {
   position: absolute;
   left: 50%;
-  top: 90%;
+  top: 95%;
   transform: translate(-50%, -50%);
-  width: 100%;
-  text-align: center;
+  display: flex;
   align-items: center;
   place-items: center;
-  justify-content: center;
-  justify-items: center;
 }
+
+#windows{ z-index: 10; }
