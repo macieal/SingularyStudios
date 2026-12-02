@@ -316,19 +316,26 @@ footer {
   display: none;
 }
 
-#applications-official,
-#others-applications {
-  backdrop-filter: blur(5px);
+#applications-official {
   width: 90%;
   position: absolute;
   left: 50%;
   top: 20%;
   transform: translateX(-50%);
   text-align: center;
-  border: solid 2px white;
   height: 75vh;
   overflow: auto;
-  border-radius: 10px;
+}
+
+#others-applications {
+  width: 90%;
+  position: absolute;
+  left: 50%;
+  top: 20%;
+  transform: translateX(-50%);
+  text-align: center;
+  height: 75vh;
+  overflow: auto;
 }
 
 #appoficial,
